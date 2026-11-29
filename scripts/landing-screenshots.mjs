@@ -4,6 +4,7 @@
 //   supabase start && supabase db reset          # needs an EMPTY database (fixed demo emails)
 //   pnpm build && pnpm start -p 3125             # with the local Supabase env vars
 //   node scripts/landing-screenshots.mjs [http://localhost:3125]
+//   scripts/landing-crops.sh                      # close-ups used by the page
 //
 // Seeds fictional companies (Sarovan Lifesciences, Beta Labs API, Tarangini Pharma Exports,
 // Meditrade Global) with folders, documents, details, shares, a product, team members and

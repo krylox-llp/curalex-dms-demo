@@ -1,4 +1,5 @@
-export function Logo({ size = "md" }: { size?: "sm" | "md" }) {
+/** `compact` hides the "DMS" suffix on narrow screens (still read by screen readers). */
+export function Logo({ size = "md", compact = false }: { size?: "sm" | "md"; compact?: boolean }) {
   return (
     <div className="relative flex items-center gap-2.5">
       <svg viewBox="0 0 24 24" className={size === "sm" ? "size-7 text-primary" : "size-8 text-primary"} aria-hidden="true">
@@ -10,7 +11,7 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" }) {
           Cura<span className="text-primary-text">Lex</span>
         </span>
         {/* Product name: CuraLex - DMS */}
-        <span className="ml-2.5 border-l border-contrast-20 pl-2.5 font-medium text-secondary">DMS</span>
+        <span className={`ml-2.5 border-l border-contrast-20 pl-2.5 font-medium text-secondary ${compact ? "hidden sm:inline" : ""}`}>DMS</span>
         <span className="sr-only"> - Document Management System</span>
       </span>
     </div>

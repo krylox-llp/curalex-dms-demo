@@ -742,3 +742,11 @@ h3 {
     box-shadow: 0 0 0 1px var(--lumo-contrast-10pct);
   }
 }
+
+/* Public legal pages (/privacy, /terms). */
+.legal h2 { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 600; color: var(--lumo-header-text-color); letter-spacing: -0.01em; }
+.legal h3 { margin-top: 1.5rem; font-weight: 600; color: var(--lumo-header-text-color); }
+.legal p, .legal li { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.7; color: var(--lumo-body-text-color); }
+.legal ul { padding-left: 1.25rem; list-style: disc; }
+.legal a { color: var(--lumo-primary-text-color); font-weight: 500; }
+.legal a:hover { text-decoration: underline; }

@@ -81,7 +81,7 @@ Roles follow Revised Schedule M (see [`roles-and-permissions.md`](./roles-and-pe
 
 ## 2.2 Public landing page
 
-Signed-out visitors to `/` (e.g. `dms.krylox.ai`) see the **landing page**: what CuraLex does, "How it works" with real screenshots (`public/landing/`, regenerated with `scripts/landing-screenshots.mjs`), sections for exporters and security, FAQ and a **Request access** form. Submissions are stored (`access_requests`), emailed to `ACCESS_REQUEST_NOTIFY_EMAIL` (default hello@krylox.ai) and listed for platform admins at **Admin → Access requests**, where they set the status (New, Contacted, Invited, Declined). Signed-in users opening `/` go straight to their workspace.
+Signed-out visitors to `/` (e.g. `dms.krylox.ai`) see the **landing page**: what CuraLex does, "How it works" with real screenshots (`public/landing/`, regenerated with `scripts/landing-screenshots.mjs`, then cropped into close-ups in `public/landing/crop/` by `scripts/landing-crops.sh`), sections for exporters and security, pricing, FAQ and a **Request access** form. `/privacy` and `/terms` are public too (drafts for legal review). Submissions are stored (`access_requests`), emailed to `ACCESS_REQUEST_NOTIFY_EMAIL` (default hello@krylox.ai) and listed for platform admins at **Admin → Access requests**, where they set the status (New, Contacted, Invited, Declined). Signed-in users opening `/` go straight to their workspace.
 
 ## 3. Signing in and invitations
 

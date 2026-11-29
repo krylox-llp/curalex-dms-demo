@@ -114,7 +114,8 @@ export function RequestAccessForm() {
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-secondary">
-          We use these details only to contact you about CuraLex - DMS.
+          We use these details only to contact you about CuraLex - DMS. See our{" "}
+          <a href="/privacy" className="font-medium text-primary-text hover:underline">privacy policy</a>.
         </p>
         <button type="submit" disabled={pending} className="btn-primary h-12 px-6 text-[1rem]">
           {pending ? "Sending…" : "Request access"}

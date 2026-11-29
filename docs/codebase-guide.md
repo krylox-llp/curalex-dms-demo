@@ -264,6 +264,7 @@ Everything about tables, functions, policies and triggers is in [`db-schema.md`]
 | Path | Purpose |
 |---|---|
 | `scripts/landing-screenshots.mjs` | Seeds fictional demo companies on an empty local database and captures the landing page screenshots into `public/landing/` |
+| `scripts/landing-crops.sh` | Crops those screenshots into the close-ups the landing page shows (`public/landing/crop/`); update `SHOTS` in `components/landing/landing-page.tsx` if sizes change |
 | `tests/README.md` | How to run and add tests |
 | `tests/db/lib.mjs` | Shared setup: reads the local Supabase URL/keys, refuses non-local URLs, service-role client for setup, random tag |
 | `tests/db/run.mjs` | Runs all suites (`pnpm test:db [filter]`), prints totals, sets the exit code |

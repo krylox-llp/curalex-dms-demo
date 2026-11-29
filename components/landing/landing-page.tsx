@@ -23,57 +23,70 @@ export function LandingPage() {
   );
 }
 
+const DEMO_HREF = "mailto:hello@krylox.ai?subject=CuraLex%20-%20DMS%20demo&body=Company%3A%0APreferred%20day%20and%20time%3A%0APhone%3A";
+
 const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#exporters", label: "For exporters" },
-  { href: "#security", label: "Security" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#exporters", label: "For exporters" },
+  { href: "/#security", label: "Security" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
-function SiteHeader() {
+export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-contrast-10 bg-base/90 backdrop-blur supports-[backdrop-filter]:bg-base/80">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-5 md:px-8">
         <Link href="/" aria-label="CuraLex - DMS home" className="shrink-0 rounded-lumo-m focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-50">
-          <Logo size="sm" />
+          <Logo size="sm" compact />
         </Link>
         <nav aria-label="Page sections" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="rounded-lumo-m px-3 py-2 text-[0.9375rem] font-medium text-secondary hover:bg-contrast-5 hover:text-header">
+            <Link key={n.href} href={n.href} className="rounded-lumo-m px-3 py-2 text-[0.9375rem] font-medium text-secondary hover:bg-contrast-5 hover:text-header">
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Link href="/login" className="btn-tertiary">Sign in</Link>
-          <a href="#request-access" className="btn-primary hidden sm:inline-flex">Request access</a>
+          <Link href="/#request-access" className="btn-primary">Request access</Link>
         </div>
       </div>
     </header>
   );
 }
 
-/** A screenshot in a light browser frame. */
-function Screenshot({ src, alt, eager = false, className = "" }: { src: string; alt: string; eager?: boolean; className?: string }) {
+/** Close-up crops in public/landing/crop/ (scripts/landing-crops.sh), at 2x. */
+const SHOTS = {
+  hero: [1180, 1110],
+  "documents-details": [2496, 1628],
+  share: [2496, 1350],
+  "exporter-access": [2496, 1052],
+  "exporter-documents": [2496, 950],
+  "exporter-overview": [2496, 1774],
+  "audit-trail": [2496, 1774],
+  "team-roles": [2496, 734],
+} as const;
+
+/** A product close-up in a soft card frame. */
+function Screenshot({ shot, alt, eager = false, sizes = "(min-width: 1024px) 760px, (min-width: 640px) 100vw, 175vw", zoom = true, className = "" }: {
+  shot: keyof typeof SHOTS; alt: string; eager?: boolean; sizes?: string; zoom?: boolean; className?: string;
+}) {
+  const [width, height] = SHOTS[shot];
+  // On phones, wide screens show their left part at 175% so the text stays readable.
   return (
-    <figure className={`overflow-hidden rounded-xl bg-base shadow-[0_0_0_1px_var(--lumo-contrast-10pct),0_24px_60px_-20px_hsla(214,60%,25%,0.35)] ${className}`}>
-      <div className="flex h-8 items-center gap-1.5 border-b border-contrast-10 bg-contrast-5 px-3" aria-hidden="true">
-        <span className="size-2.5 rounded-full bg-contrast-20" />
-        <span className="size-2.5 rounded-full bg-contrast-20" />
-        <span className="size-2.5 rounded-full bg-contrast-20" />
-        <span className="ml-3 hidden h-4 w-56 rounded bg-base text-[0.625rem] leading-4 text-secondary sm:block">&nbsp;dms.krylox.ai</span>
-      </div>
+    <figure className={`relative overflow-hidden rounded-xl ${zoom ? "max-sm:max-h-64" : ""} bg-base shadow-[0_0_0_1px_var(--lumo-contrast-10pct),0_24px_60px_-20px_hsla(214,60%,25%,0.35)] ${className}`}>
       <Image
-        src={src}
+        src={`/landing/crop/${shot}.png`}
         alt={alt}
-        width={2880}
-        height={1800}
-        sizes="(min-width: 1280px) 1100px, 100vw"
+        width={width}
+        height={height}
+        sizes={sizes}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
-        className="block h-auto w-full"
+        className={`block h-auto ${zoom ? "w-[175%] max-w-none sm:w-full sm:max-w-full" : "w-full"}`}
       />
+      {zoom && <div aria-hidden="true" className="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-base to-transparent sm:hidden" />}
     </figure>
   );
 }
@@ -81,35 +94,48 @@ function Screenshot({ src, alt, eager = false, className = "" }: { src: string; 
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-primary-10/60 to-base">
-      <div className="mx-auto max-w-7xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <div className="mx-auto max-w-3xl text-center">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 md:px-8 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-24">
+        <div className="lg:col-span-6">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary-text">Document control for pharma exports</p>
-          <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.1] tracking-tight text-header md:text-[3.5rem]">
+          <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-header md:text-[3.25rem]">
             Share regulatory documents with your exporters, without losing control.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-secondary">
+          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-secondary">
             One place for your CoAs, CoPPs, GMP certificates and dossiers. Share the right version with each exporter for as
-            long as you choose, see every view and download, and get warned before certificates expire. No more email
-            attachments and WhatsApp forwards.
+            long as you choose, see every view and download, and get warned before certificates expire.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#request-access" className="btn-primary h-12 px-6 text-[1rem]">Request access</a>
-            <a href="#how-it-works" className="btn-secondary h-12 px-6 text-[1rem]">See how it works</a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#request-access" className="btn-primary h-12 w-full px-6 text-[1rem] sm:w-auto">Request access</a>
+            <a href={DEMO_HREF} className="btn-secondary h-12 w-full px-6 text-[1rem] sm:w-auto">Book a 20-minute demo</a>
           </div>
-          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-secondary">
-            {["Invite-only", "Sign in with Google", "Tamper-evident audit trail", "Built for MSME manufacturers"].map((t) => (
+          <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-secondary sm:flex sm:flex-wrap">
+            {["Invite-only access", "Tamper-evident audit trail", "Roles from Revised Schedule M", "Built for Indian MSMEs"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check /> {t}
               </li>
             ))}
           </ul>
         </div>
-        <Screenshot
-          eager
-          className="mx-auto mt-14 max-w-6xl"
-          src="/landing/manufacturer-overview.png"
-          alt="Manufacturer overview: key figures, documents expiring soon, exporter access ending, and recent exporter downloads"
-        />
+        <div className="relative lg:col-span-6">
+          <Screenshot
+            eager
+            shot="hero"
+            zoom={false}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="mx-auto max-w-xl lg:ml-auto"
+            alt="Needs attention: CoPP - Kenya expires in 12 days, WHO-GMP access ends in 5 days, and an exporter still holds an older CoA version"
+          />
+          <div aria-hidden="true" className="absolute -bottom-12 left-2 hidden w-80 rounded-xl bg-base p-4 shadow-[0_0_0_1px_var(--lumo-contrast-10pct),0_20px_40px_-12px_hsla(214,60%,20%,0.35)] sm:block lg:-left-10">
+            <div className="flex items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-success-10 text-sm font-semibold text-success-text">TP</span>
+              <div className="min-w-0 text-sm">
+                <p className="font-medium text-header">Tarangini Pharma Exports</p>
+                <p className="mt-0.5 text-secondary">Downloaded <span className="text-body">CoPP - Kenya.pdf v1</span></p>
+                <p className="mt-1 text-xs text-secondary">Logged in your audit trail · just now</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -138,33 +164,33 @@ function Problems() {
   );
 }
 
-const STEPS = [
+const STEPS: { title: string; body: string; points: string[]; shot: keyof typeof SHOTS; alt: string }[] = [
   {
     title: "Keep every controlled document in one place",
     body: "Upload into your own folder structure. Uploading a file with the same name creates the next version, and every version stays in the history. Record the type, product, target market, issuing authority and expiry date for each document.",
     points: ["Folders, versions and full history", "Type, product, market and expiry for every document", "Filter by type, product or what's expiring"],
-    src: "/landing/documents-details.png",
+    shot: "documents-details",
     alt: "Documents page with a folder of certificates and the details panel for CoPP - Kenya: type, product, market, issuer, reference number, issue and expiry dates",
   },
   {
     title: "Share the exact version, for as long as you choose",
     body: "Pick files from any folder, choose the exporter and set access for 7 days, 30 days, a year or with no end date. New exporter? Invite them from the same screen by email.",
     points: ["Choose the version per file", "Per-file access duration", "Invite a new exporter while sharing"],
-    src: "/landing/share.png",
+    shot: "share",
     alt: "Share page: two selected files with an access duration each, shared with Tarangini Pharma Exports",
   },
   {
     title: "See who opened what, and take access back",
     body: "Each exporter has a page showing what they hold, until when, and every view and download. Extend access, or revoke one file or everything, with the reason recorded.",
     points: ["Every view and download logged", "Extend or revoke in one click", "Reasons recorded for revocations"],
-    src: "/landing/exporter-access.png",
+    shot: "exporter-access",
     alt: "Exporter page listing shared documents with access end dates, views and downloads, and revoke actions",
   },
   {
     title: "Exporters always know what's current",
     body: "Exporters see only what you shared with them, with its type and expiry date, and a clear “Superseded” badge when you have a newer version. They open files through secure, short-lived links.",
     points: ["Expiry dates and superseded versions flagged", "View or download through secure links", "Nothing visible that you didn't share"],
-    src: "/landing/exporter-documents.png",
+    shot: "exporter-documents",
     alt: "Exporter view of documents shared by Sarovan Lifesciences, with document types, expiry badges and a superseded version flagged",
   },
 ];
@@ -192,7 +218,7 @@ function HowItWorks() {
                   ))}
                 </ul>
               </div>
-              <Screenshot className={`lg:col-span-8 ${i % 2 ? "lg:order-1" : ""}`} src={s.src} alt={s.alt} />
+              <Screenshot className={`lg:col-span-8 ${i % 2 ? "lg:order-1" : ""}`} shot={s.shot} alt={s.alt} />
             </li>
           ))}
         </ol>
@@ -222,7 +248,7 @@ function ForExporters() {
           </div>
           <Screenshot
             className="lg:col-span-8"
-            src="/landing/exporter-overview.png"
+            shot="exporter-overview"
             alt="Exporter overview: product readiness, certificates expiring, access ending soon and recently received documents"
           />
         </div>
@@ -233,49 +259,78 @@ function ForExporters() {
 
 function Security() {
   const features = [
-    { title: "Invite-only, Google sign-in", body: "Only people you or CuraLex invite can sign in, with their Google account. We never see or store passwords." },
-    { title: "Roles from Revised Schedule M", body: "Document author, QA approver, document controller, viewer and company admin. Each person can do only what their role allows." },
-    { title: "Each company sees only its own data", body: "Access is enforced in the database. Exporters see only documents shared with them; CuraLex staff can't open your files." },
-    { title: "Tamper-evident audit trail", body: "Every upload, share, revocation, view and download is recorded with who, when and why, chained so edits are detectable, and exportable to CSV." },
-    { title: "Reasons for critical changes", body: "Deleting a document, revoking access or removing an exporter requires a reason, stored with the change." },
-    { title: "Private storage, short-lived links", body: "Files sit in private storage. Each view or download is checked, logged and served through a link that expires in 60 seconds." },
-  ];
+    { icon: "key", title: "Invite-only, Google sign-in", body: "Only people you or CuraLex invite can sign in, with their Google account. We never see or store passwords." },
+    { icon: "users", title: "Roles from Revised Schedule M", body: "Document author, QA approver, document controller, viewer and company admin. Each person can do only what their role allows." },
+    { icon: "wall", title: "Each company sees only its own data", body: "Access is enforced in the database. Exporters see only documents shared with them; CuraLex staff can't open your files." },
+    { icon: "chain", title: "Tamper-evident audit trail", body: "Every upload, share, revocation, view and download is recorded with who, when and why, chained so edits are detectable, and exportable to CSV." },
+    { icon: "note", title: "Reasons for critical changes", body: "Deleting a document, revoking access or removing an exporter requires a reason, stored with the change." },
+    { icon: "lock", title: "Private storage, short-lived links", body: "Files sit in private storage. Each view or download is checked, logged and served through a link that expires in 60 seconds." },
+  ] as const;
   return (
-    <section id="security" aria-labelledby="security-title" className="scroll-mt-20">
+    <section id="security" aria-labelledby="security-title" className="dark-band scroll-mt-20 bg-[hsl(216,45%,11%)] text-white">
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary-text">Security and compliance</p>
-          <h2 id="security-title" className="mt-3 text-3xl font-bold tracking-tight text-header md:text-4xl">Built for regulated documents</h2>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-secondary">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[hsl(214,100%,75%)]">Security and compliance</p>
+          <h2 id="security-title" className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Built for regulated documents</h2>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/70">
             Designed around the document-control expectations of Revised Schedule M, with the audit trail inspectors ask for.
           </p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="card p-6">
-              <span className="grid size-9 place-items-center rounded-lumo-l bg-primary-10 text-primary-text" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" className="size-5"><path d="M12 3l7 2.6v5.6c0 4.4-3 8.2-7 9.3-4-1.1-7-4.9-7-9.3V5.6z M8.5 12.2l2.4 2.4 4.6-4.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div key={f.title} className="rounded-xl bg-white/[0.04] p-6 ring-1 ring-white/10">
+              <span className="grid size-9 place-items-center rounded-lumo-l bg-[hsl(214,100%,60%)]/15 text-[hsl(214,100%,75%)]" aria-hidden="true">
+                <Icon name={f.icon} />
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-header">{f.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-secondary">{f.body}</p>
+              <h3 className="mt-4 text-lg font-semibold text-white">{f.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{f.body}</p>
             </div>
           ))}
         </div>
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <div>
-            <Screenshot src="/landing/audit-trail.png" alt="Audit trail with filters, each entry showing time, user, action, document and reason" />
-            <p className="mt-3 text-center text-sm text-secondary">Audit trail with integrity check and CSV export</p>
+            <Screenshot shot="audit-trail" sizes="(min-width: 1024px) 600px, 100vw" alt="Audit trail with filters, each entry showing time, user, action, document and reason" />
+            <p className="mt-3 text-center text-sm text-white/60">Audit trail with integrity check and CSV export</p>
           </div>
           <div>
-            <Screenshot src="/landing/team-roles.png" alt="Team page listing colleagues with their roles: company admin, document author, QA approver, document controller, viewer" />
-            <p className="mt-3 text-center text-sm text-secondary">Team members and their roles</p>
+            <Screenshot shot="team-roles" sizes="(min-width: 1024px) 600px, 100vw" alt="Team page listing colleagues with their roles: company admin, document author, QA approver, document controller, viewer" />
+            <p className="mt-3 text-center text-sm text-white/60">Team members and their roles</p>
           </div>
         </div>
-        <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-secondary">
+        <YourData />
+        <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-white/60">
           Electronic signatures and a QA approval workflow aligned with 21 CFR Part 11 and EU Annex 11 are on our roadmap.
         </p>
       </div>
     </section>
+  );
+}
+
+const DATA_FACTS = [
+  { icon: "lock", title: "Encrypted", body: "In transit over HTTPS/TLS and at rest with AES-256." },
+  { icon: "server", title: "Managed infrastructure", body: "Database and file storage on Supabase (AWS), application on Vercel." },
+  { icon: "download", title: "Your data stays yours", body: "Download any file and export the audit trail at any time. We never sell or mine your documents." },
+  { icon: "exit", title: "Leave whenever you want", body: "On request we hand over a full export and delete your company's data within 30 days." },
+] as const;
+
+function YourData() {
+  return (
+    <div className="mt-14 rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10 md:p-8">
+      <h3 className="text-lg font-semibold text-white">Your data</h3>
+      <dl className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {DATA_FACTS.map((d) => (
+          <div key={d.title} className="flex gap-3">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lumo-m bg-white/10 text-[hsl(214,100%,75%)]" aria-hidden="true">
+              <Icon name={d.icon} className="size-4" />
+            </span>
+            <div>
+              <dt className="font-medium text-white">{d.title}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-white/70">{d.body}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -313,15 +368,16 @@ function Pricing() {
         </div>
 
         <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl bg-base shadow-[0_0_0_1px_var(--lumo-contrast-10pct),0_24px_60px_-24px_hsla(214,60%,25%,0.3)]">
-          <div className="flex flex-col gap-6 bg-gradient-to-br from-primary to-[hsl(214,100%,40%)] px-8 py-9 text-white md:flex-row md:items-center md:justify-between md:px-10">
+          <div className="flex flex-col gap-6 bg-[hsl(216,45%,13%)] px-8 py-9 text-white md:flex-row md:items-center md:justify-between md:px-10">
             <div>
-              <p className="text-lg font-medium text-white/75 line-through decoration-white/50">Not lakhs a year.</p>
-              <p className="mt-1 text-4xl font-bold tracking-tight sm:text-5xl">A few thousand a month.</p>
-              <p className="mt-3 max-w-xl text-[0.9375rem] text-white/85">
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[hsl(214,100%,75%)]">One plan, everything included</p>
+              <p className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">A few thousand a month.</p>
+              <p className="mt-1 text-lg text-white/60">Not lakhs a year.</p>
+              <p className="mt-4 max-w-xl text-[0.9375rem] text-white/75">
                 Everything below is included: documents, sharing, exporter visibility, roles and the audit trail.
               </p>
             </div>
-            <a href="#request-access" className="inline-flex h-12 shrink-0 items-center justify-center rounded-lumo-m bg-white px-6 text-[1rem] font-semibold text-primary-text transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <a href="#request-access" className="inline-flex h-12 shrink-0 items-center justify-center rounded-lumo-m bg-white px-6 text-[1rem] font-semibold text-[hsl(216,45%,13%)] transition hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Get your price
             </a>
           </div>
@@ -351,8 +407,9 @@ const FAQ = [
   { q: "Who is CuraLex - DMS for?", a: "Pharmaceutical manufacturers, especially MSMEs, who supply merchant exporters, and the exporters who need those manufacturers' documents for registrations and renewals in their target markets." },
   { q: "How do exporters join?", a: "A manufacturer invites them by email from CuraLex. The exporter signs in with that Google account and immediately sees what has been shared with them." },
   { q: "Which documents can I manage?", a: "Any file up to 50 MB: certificates of analysis, CoPPs, GMP and ISO certificates, manufacturing licences, DMFs, stability data, specifications, SOPs and more." },
-  { q: "Do I need a Google account?", a: "Yes. Sign-in is with Google, either a Gmail address or your company's Google Workspace account. CuraLex never handles passwords." },
+  { q: "Do I need a Google account?", a: "Yes. Sign-in is with your company's Google Workspace account (a Gmail address also works). CuraLex never handles passwords." },
   { q: "Can I take back access?", a: "Yes. Revoke a single document, several, or everything for an exporter at any time, or set an end date when you share. Every change is recorded with a reason." },
+  { q: "Where is our data stored, and can we take it with us?", a: "Documents and records are stored encrypted on Supabase (AWS) infrastructure. You can download any file and export the audit trail at any time, and if you leave we hand over a full export and delete your company's data within 30 days." },
   { q: "Does it replace our QMS?", a: "No. CuraLex is a controlled place to keep and share the documents your QMS produces, with access control and an audit trail around the sharing." },
 ];
 
@@ -403,7 +460,8 @@ function RequestAccess() {
             ))}
           </ol>
           <p className="mt-8 text-[0.9375rem] text-secondary">
-            Prefer email? Write to <a href="mailto:hello@krylox.ai" className="font-medium text-primary-text hover:underline">hello@krylox.ai</a>.
+            Want to see it first? <a href={DEMO_HREF} className="font-medium text-primary-text hover:underline">Book a 20-minute demo</a>, or write to{" "}
+            <a href="mailto:hello@krylox.ai" className="font-medium text-primary-text hover:underline">hello@krylox.ai</a>.
           </p>
         </div>
         <div className="card p-6 md:p-8 lg:col-span-7">
@@ -414,18 +472,76 @@ function RequestAccess() {
   );
 }
 
-function SiteFooter() {
+const COMPANY = {
+  name: "Krylox LLP",
+  address: ["No. 104, Developed Plots, Origin Building", "2nd Floor, North Wing, Industrial Estate", "Perungudi, Chennai, Tamil Nadu 600096", "India"],
+};
+
+export function SiteFooter() {
+  const columns = [
+    { title: "Product", links: [["How it works", "/#how-it-works"], ["For exporters", "/#exporters"], ["Security", "/#security"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"]] },
+    { title: "Get started", links: [["Request access", "/#request-access"], ["Book a demo", DEMO_HREF], ["Sign in", "/login"]] },
+    { title: "Legal", links: [["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
+  ];
   return (
-    <footer className="border-t border-contrast-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-secondary md:flex-row md:px-8">
-        <Logo size="sm" />
-        <p>© Krylox. CuraLex - DMS.</p>
-        <div className="flex gap-5">
-          <a href="mailto:hello@krylox.ai" className="hover:text-header">hello@krylox.ai</a>
-          <Link href="/login" className="hover:text-header">Sign in</Link>
+    <footer className="border-t border-contrast-10 bg-contrast-5/40">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Logo size="sm" />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
+            Document control and sharing for pharmaceutical manufacturers and their exporters.
+          </p>
+          <address className="mt-5 text-sm not-italic leading-relaxed text-secondary">
+            <span className="font-medium text-header">{COMPANY.name}</span>
+            {COMPANY.address.map((l) => <span key={l} className="block">{l}</span>)}
+            <a href="mailto:hello@krylox.ai" className="mt-2 block font-medium text-primary-text hover:underline">hello@krylox.ai</a>
+          </address>
         </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:justify-items-end">
+          {columns.map((c) => (
+            <div key={c.title}>
+              <h2 className="text-sm font-semibold text-header">{c.title}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {c.links.map(([label, href]) => (
+                  <li key={label}>
+                    {href.startsWith("/") ? (
+                      <Link href={href} className="text-sm text-secondary hover:text-header">{label}</Link>
+                    ) : (
+                      <a href={href} className="text-sm text-secondary hover:text-header">{label}</a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="border-t border-contrast-10">
+        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-secondary md:px-8">
+          © 2026 {COMPANY.name}. CuraLex is a product of {COMPANY.name}. All rights reserved.
+        </p>
       </div>
     </footer>
+  );
+}
+
+const ICONS: Record<string, string> = {
+  key: "M8 20a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM11.2 12.3L19.5 4M16 7.5l2.5 2.5M13.8 9.7l2 2",
+  users: "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 010 6.4M18 14.8c1.9.7 3.2 2.5 3.5 5.2",
+  wall: "M4 4h16v16H4zM4 9.3h16M4 14.6h16M9 4v5.3M15 9.3v5.3M9 14.6V20",
+  chain: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1",
+  note: "M6 3h9l4 4v14H6zM14 3v5h5M9 12.5h7M9 16.5h5",
+  lock: "M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 017 0V11M12 15v2",
+  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  download: "M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14",
+  exit: "M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10",
+};
+
+function Icon({ name, className = "size-5" }: { name: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d={ICONS[name]} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
