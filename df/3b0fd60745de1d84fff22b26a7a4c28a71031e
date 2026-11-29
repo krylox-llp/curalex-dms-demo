@@ -1,0 +1,48 @@
+lib/supabase/proxy.ts
+  s_a50acd1b03b8a4::t_aa9ef8a24f700e 4
+components/landing/landing-page.tsx
+  s_a50acd1b03b8a4::t_d88ef14788b9df 39,41,50,72-73,76,87,89,123,128
+  s_a50acd1b03b8a4::t_ba105146219e83 78
+  s_a50acd1b03b8a4::t_0ce2dfcab3c186 52,59-71,74-75,80,82-84,97-98,100,103,105,107-109,111-112,119-122,124-127,129-138,167,172,179,186,193,221,251,292,296
+  s_a50acd1b03b8a4::t_17e366a79e3216 270,273-275,281-282,285-286,293,297,301,318-319,323,327-328,371,373-376,380
+  s_a50acd1b03b8a4::t_b96c50e95f20ff 29-33,36
+  s_a50acd1b03b8a4::t_a42440da6c88dd 45,47,507
+  s_a50acd1b03b8a4::t_aa9ef8a24f700e 26-27,262-268,283,300,309-317,320-322,324-326,329-333,410,412,463-464,475-485,487-498,500-506,508-522,528,530-544
+  s_a50acd1b03b8a4::t_48ee4316799360 334-336,529,545-547
+scripts/landing-screenshots.mjs
+  s_a50acd1b03b8a4::t_35bba8dad2a4ed 7
+components/landing/legal-page.tsx
+  s_a50acd1b03b8a4::t_bc941606152a5c 1-21
+components/logo.tsx
+  s_a50acd1b03b8a4::t_d88ef14788b9df 1-2,14
+scripts/landing-crops.sh
+  s_a50acd1b03b8a4::t_792c01ff5bac9a 1-14
+app/privacy/page.tsx
+  s_a50acd1b03b8a4::t_6f65c9e8b4020a 1-112
+docs/how-the-app-works.md
+  s_a50acd1b03b8a4::t_35bba8dad2a4ed 84
+docs/codebase-guide.md
+  s_a50acd1b03b8a4::t_35bba8dad2a4ed 267
+app/globals.css
+  s_a50acd1b03b8a4::t_b23244f305eb19 745-752
+components/landing/request-access-form.tsx
+  s_a50acd1b03b8a4::t_161b7819314d47 117-118
+app/terms/page.tsx
+  s_a50acd1b03b8a4::t_5c9204fda09733 1-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "df3b0fd60745de1d84fff22b26a7a4c28a71031e",
+  "prompts": {},
+  "sessions": {
+    "s_a50acd1b03b8a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "46bd6840-fcbf-46f0-86fd-9217f45fd74c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
